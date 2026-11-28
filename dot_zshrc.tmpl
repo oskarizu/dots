@@ -49,22 +49,7 @@ command -v rbenv >/dev/null && eval "$(rbenv init - zsh)"
 
 export PATH="$HOME/.local/bin:$PATH"
 
-# >>> git-nav shell integration >>>
-gnav() {
-  # Informational flags print to stdout for human consumption; running
-  # them through the capture-and-cd path below would try to `cd` into
-  # the help text. Pass them through directly instead.
-  case "$1" in
-    -h|--help|-V|--version|--config-path|--init)
-      "$HOME/.cargo/bin/git-nav" "$@"
-      return
-      ;;
-  esac
-  local dest
-  dest="$("$HOME/.cargo/bin/git-nav" "$@")" || return
-  [ -n "$dest" ] && cd "$dest"
-}
-# <<< git-nav shell integration <<<
+command -v git-nav >/dev/null && eval "$(git-nav --init zsh)"
 
 # >>> Android / React Native toolchain >>>
 if [ -d "$HOME/Library/Android/sdk" ]; then
